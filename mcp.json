@@ -2,9 +2,10 @@
   "mcpServers": {
     "jira-xray": {
       "command": "npx",
-      "args": ["-y", "qa-testing-kit-jira-mcp@latest"],
+      "args": ["-y", "qa-testing-kit-jira-mcp@1.1.0"],
       "env": {
         "JIRA_BASE_URL": "${JIRA_BASE_URL}",
+        "JIRA_DEPLOYMENT": "${JIRA_DEPLOYMENT}",
         "JIRA_EMAIL": "${JIRA_EMAIL}",
         "JIRA_API_TOKEN": "${JIRA_API_TOKEN}",
         "JIRA_PAT": "${JIRA_PAT}",
