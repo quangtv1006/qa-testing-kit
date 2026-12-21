@@ -103,6 +103,7 @@ Cần cấu hình trước khi dùng MCP tools:
 | Variable | Mô tả |
 |---|---|
 | `JIRA_BASE_URL` | URL Jira (e.g., `https://domain.atlassian.net`) |
+| `JIRA_DEPLOYMENT` | `cloud` hoặc `server`. Bỏ trống → tự đoán từ URL; Jira Cloud dùng domain riêng thì PHẢI đặt `cloud` |
 | `JIRA_EMAIL` + `JIRA_API_TOKEN` | Auth cho Jira Cloud |
 | `JIRA_PAT` | Auth cho Jira Server/DC |
 | `XRAY_CLIENT_ID` + `XRAY_CLIENT_SECRET` | Auth cho Xray Cloud |

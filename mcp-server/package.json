@@ -1,6 +1,6 @@
 {
   "name": "qa-testing-kit-jira-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP Server for Jira/Xray integration — fetch requirements, push test results",
   "main": "index.js",
   "type": "module",
@@ -11,7 +11,16 @@
     "@modelcontextprotocol/sdk": "^1.0.0",
     "axios": "^1.7.0"
   },
-  "keywords": ["mcp", "jira", "xray", "testing", "qa"],
+  "keywords": [
+    "mcp",
+    "jira",
+    "xray",
+    "testing",
+    "qa"
+  ],
   "author": "TDFS-Dom",
-  "license": "MIT"
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
 }

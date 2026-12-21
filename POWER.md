@@ -51,6 +51,7 @@ requirements → test-plan → test-cases → automation → execution → repor
 | Variable | Mô tả |
 |---|---|
 | `JIRA_BASE_URL` | URL Jira instance |
+| `JIRA_DEPLOYMENT` | `cloud` hoặc `server` (Server/Data Center). Bỏ trống → tự đoán: URL chứa `atlassian.net` là cloud, còn lại là server. Cloud dùng REST v3 + `/search/jql`, server dùng REST v2 |
 | `JIRA_EMAIL` | Email tài khoản (Cloud) |
 | `JIRA_API_TOKEN` | API Token (Cloud) |
 | `JIRA_PAT` | Personal Access Token (Server/DC) |
