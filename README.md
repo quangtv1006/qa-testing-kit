@@ -16,12 +16,14 @@ qa-testing-kit/
 ├── README.md                                   # Hướng dẫn cài đặt
 ├── tools/                                      # Công cụ Node, không cần cài gói
 │   ├── pairwise.js                             # Sinh tổ hợp phủ mọi cặp, có ràng buộc
+│   ├── check-artifacts.js                      # Kiểm tra nhất quán REQ/TC/kết quả/bug
 │   └── test/
 ├── mcp-server/                                 # MCP server source
 │   ├── index.js
 │   ├── lib.js
 │   ├── test/
 │   └── package.json
+├── examples/                                   # Đầu ra mẫu (dữ liệu minh họa)
 ├── templates/
 │   └── appium/                                 # Template Appium Java (Maven, TestNG, Screen Object)
 └── steering/                                   # Guided workflows & rules

@@ -84,6 +84,7 @@ requirements → test-plan → test-cases → automation → execution → repor
 - Running tests, JUnit + results → `workflow-execute-tests.md`
 - Report + traceability → `workflow-generate-report.md`
 - Bug report từ test nghi lỗi sản phẩm → `workflow-generate-bug-report.md`
+- Kiểm tra nhất quán artifact: `node tools/check-artifacts.js qa-output/{slug}`; ví dụ mẫu ở `examples/`
 - Pairwise: cross-module gọi `tools/pairwise.js` (Node ≥ 18, test bằng `node --test tools/test/`)
 - Generating requirements from website → `workflow-generate-requirements.md`
 - Designing automation framework → `workflow-generate-framework.md`

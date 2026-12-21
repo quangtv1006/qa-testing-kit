@@ -53,6 +53,9 @@ Từ "Known flaky tests" trong project-memory.md.
 Những gì KHÔNG được chạy hoặc KHÔNG kiểm chứng được (môi trường, thiết bị, TC chưa tự động hóa…).
 ```
 
+### 3b. Kiểm tra nhất quán
+Nếu có Node, chạy `node tools/check-artifacts.js qa-output/{slug}` và xử lý lỗi (REQ không có TC, tổng lệch, bug trỏ sai TC…) trước khi bàn giao. Không có Node → nêu rõ trong mục "Giới hạn của báo cáo".
+
 ### 4. Bàn giao
 Báo đường dẫn `report.md` và `traceability.md`, nêu 3 phát hiện quan trọng nhất. Có REQ chưa phủ hoặc nghi lỗi sản phẩm → đề xuất bước tiếp theo cụ thể (sinh thêm TC, hoặc `impact` nếu requirement cần đổi).
 
