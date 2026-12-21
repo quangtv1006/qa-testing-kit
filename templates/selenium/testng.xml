@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Song song: đổi parallel="methods" và thread-count. DriverFactory dùng ThreadLocal nên an toàn khi chạy song song. -->
+<suite name="SeleniumSample" parallel="false">
+    <test name="LoginSample">
+        <classes>
+            <class name="com.qakit.selenium.tests.LoginTest"/>
+        </classes>
+    </test>
+</suite>

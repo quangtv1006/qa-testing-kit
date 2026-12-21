@@ -25,6 +25,8 @@ qa-testing-kit/
 │   └── package.json
 ├── examples/                                   # Đầu ra mẫu (dữ liệu minh họa)
 ├── templates/
+│   ├── playwright/                             # Template Playwright TypeScript (Page Object, JUnit + HTML report)
+│   ├── selenium/                               # Template Selenium Java (Maven, TestNG, Page Object)
 │   └── appium/                                 # Template Appium Java (Maven, TestNG, Screen Object)
 └── steering/                                   # Guided workflows & rules
     ├── qa-contract.md                          # Core contract (paths, lifecycle, behavior)
