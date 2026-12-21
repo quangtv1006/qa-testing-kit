@@ -7,9 +7,18 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import axios from "axios";
+import {
+  resolveDeployment,
+  apiBase,
+  assertIssueKey,
+  buildJql,
+  buildEpicChildrenJql,
+  searchAll,
+  extractText as extractTextFromADF,
+} from "./lib.js";
 
 const server = new Server(
-  { name: "jira-xray-mcp", version: "1.0.0" },
+  { name: "jira-xray-mcp", version: "1.1.0" },
   { capabilities: { tools: {} } }
 );
 
@@ -22,6 +31,14 @@ const JIRA_PROJECT_KEY = process.env.JIRA_PROJECT_KEY || "";
 const XRAY_PLATFORM = process.env.XRAY_PLATFORM || "cloud";
 const XRAY_CLIENT_ID = process.env.XRAY_CLIENT_ID || "";
 const XRAY_CLIENT_SECRET = process.env.XRAY_CLIENT_SECRET || "";
+// "cloud" uses REST v3 + /search/jql; "server" (Server/Data Center) uses REST v2 + /search.
+const JIRA_DEPLOYMENT = resolveDeployment(process.env);
+const JIRA_API = apiBase(JIRA_BASE_URL, JIRA_DEPLOYMENT);
+
+async function jiraGet(url, params) {
+  const response = await axios.get(url, { headers: getAuthHeaders(), params });
+  return response.data;
+}
 
 function getAuthHeaders() {
   if (JIRA_PAT) {
@@ -39,7 +56,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
       name: "fetch_jira_issue",
-      description: "Fetch a single Jira issue by key (e.g., PROJ-123). Returns summary, description, acceptance criteria, attachments.",
+      description: "Fetch a single Jira issue by key (e.g., PROJ-123). Returns key, summary, type, status, priority, assignee and description as markdown (or the full raw JSON). Attachments and custom fields (e.g. acceptance criteria) are only present in format=json.",
       inputSchema: {
         type: "object",
         properties: {
@@ -51,7 +68,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "fetch_jira_issues",
-      description: "Fetch multiple Jira issues by project, type, or JQL query.",
+      description: "Fetch multiple Jira issues by project, type, or JQL query. Follows pagination up to max_results and reports when results were truncated.",
       inputSchema: {
         type: "object",
         properties: {
@@ -134,9 +151,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 // --- Handlers ---
 
 async function handleFetchIssue({ issue_key, format = "md" }) {
-  const url = `${JIRA_BASE_URL}/rest/api/3/issue/${issue_key}`;
-  const response = await axios.get(url, { headers: getAuthHeaders() });
-  const issue = response.data;
+  assertIssueKey(issue_key);
+  const issue = await jiraGet(`${JIRA_API}/issue/${issue_key}`);
 
   if (format === "json") {
     return { content: [{ type: "text", text: JSON.stringify(issue, null, 2) }] };
@@ -147,42 +163,34 @@ async function handleFetchIssue({ issue_key, format = "md" }) {
 }
 
 async function handleFetchIssues({ project, issue_type, jql, max_results = 20, format = "md" }) {
-  let query = jql;
-  if (!query) {
-    const parts = [];
-    if (project) parts.push(`project = "${project}"`);
-    if (issue_type) parts.push(`issuetype = "${issue_type}"`);
-    query = parts.join(" AND ") || `project = "${JIRA_PROJECT_KEY}"`;
-  }
-
-  const url = `${JIRA_BASE_URL}/rest/api/3/search`;
-  const response = await axios.get(url, {
-    headers: getAuthHeaders(),
-    params: { jql: query, maxResults: max_results, fields: "summary,description,status,issuetype,priority,assignee,labels" }
+  const query = buildJql({ jql, project, issue_type }, JIRA_PROJECT_KEY);
+  const { issues, truncated } = await searchAll({
+    get: jiraGet, base: JIRA_API, deployment: JIRA_DEPLOYMENT, jql: query, max: max_results
   });
-
-  const issues = response.data.issues || [];
+  const note = truncated
+    ? `\n\n> ⚠️ Kết quả bị cắt ở ${issues.length} issue (còn nữa). Tăng max_results hoặc thu hẹp JQL.`
+    : "";
 
   if (format === "json") {
-    return { content: [{ type: "text", text: JSON.stringify(issues, null, 2) }] };
+    return { content: [{ type: "text", text: JSON.stringify({ truncated, issues }, null, 2) }] };
   }
 
   const md = issues.map(formatIssueToMarkdown).join("\n---\n\n");
-  return { content: [{ type: "text", text: `# Jira Issues (${issues.length} results)\n\n${md}` }] };
+  return { content: [{ type: "text", text: `# Jira Issues (${issues.length} results)\n\n${md}${note}` }] };
 }
 
 async function handleFetchEpicChildren({ epic_key, format = "md" }) {
-  const jql = `"Epic Link" = "${epic_key}" OR parent = "${epic_key}" ORDER BY rank ASC`;
-  return await handleFetchIssues({ jql, max_results: 50, format });
+  const jql = buildEpicChildrenJql(epic_key);
+  return await handleFetchIssues({ jql, max_results: 200, format });
 }
 
 async function handleXrayAuth() {
   if (XRAY_PLATFORM === "cloud") {
-    const response = await axios.post("https://xray.cloud.getxray.app/api/v2/authenticate", {
+    await axios.post("https://xray.cloud.getxray.app/api/v2/authenticate", {
       client_id: XRAY_CLIENT_ID,
       client_secret: XRAY_CLIENT_SECRET
     });
-    return { content: [{ type: "text", text: `✅ Xray Cloud authenticated. Token: ${response.data.substring(0, 20)}...` }] };
+    return { content: [{ type: "text", text: "✅ Xray Cloud authenticated (token is not displayed; xray_import_results fetches its own)." }] };
   }
   return { content: [{ type: "text", text: "✅ Xray Server uses Jira PAT — no separate auth needed." }] };
 }
@@ -220,9 +228,8 @@ async function handleXrayImport({ format, results_json, project_key, test_plan_k
 }
 
 async function handleTestConnection() {
-  const url = `${JIRA_BASE_URL}/rest/api/3/serverInfo`;
-  const response = await axios.get(url, { headers: getAuthHeaders() });
-  return { content: [{ type: "text", text: `✅ Connected to Jira: ${response.data.serverTitle || response.data.baseUrl}\nVersion: ${response.data.version || "Cloud"}` }] };
+  const info = await jiraGet(`${JIRA_API}/serverInfo`);
+  return { content: [{ type: "text", text: `✅ Connected to Jira (${JIRA_DEPLOYMENT}, REST ${JIRA_API.split("/").pop()}): ${info.serverTitle || info.baseUrl}\nVersion: ${info.version || "Cloud"}` }] };
 }
 
 // --- Helpers ---
@@ -259,16 +266,6 @@ function formatIssueToMarkdown(issue) {
 
 ${description || "_No description_"}
 `;
-}
-
-function extractTextFromADF(adfNode) {
-  if (!adfNode) return "";
-  if (typeof adfNode === "string") return adfNode;
-  if (adfNode.type === "text") return adfNode.text || "";
-  if (adfNode.content && Array.isArray(adfNode.content)) {
-    return adfNode.content.map(extractTextFromADF).join("");
-  }
-  return "";
 }
 
 // --- Start Server ---

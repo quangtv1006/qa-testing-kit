@@ -14,7 +14,8 @@
 2. **Inspect** — Đọc error logs, stack traces, screenshots
 3. **Classify** — Phân loại root cause
 4. **Fix** — Áp dụng fix strategy phù hợp
-5. **Verify** — Chạy lại 5+ lần để confirm stability
+5. **Verify** — Chạy lại theo Ngưỡng ổn định **mức cao** trong `qa-contract.md` (5 lần liên tiếp, có 1 lần chạy song song)
+6. **Record** — Ghi test vào mục "Known flaky tests" trong `project-memory.md` (tên test, nguyên nhân gốc, cách sửa, ngày)
 
 ## Common Causes & Fixes
 
@@ -77,4 +78,5 @@ Sau khi fix, verify:
 - [ ] No hard sleep hoặc fixed delays
 - [ ] Test data unique và deterministic
 - [ ] Test independent (no dependency on other tests)
-- [ ] Test passes 5+ consecutive runs
+- [ ] Test passes đủ Ngưỡng ổn định mức cao (`qa-contract.md`), gồm 1 lần chạy song song
+- [ ] Đã ghi vào "Known flaky tests" trong `project-memory.md`

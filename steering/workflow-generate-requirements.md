@@ -48,4 +48,7 @@ Liệt kê các điểm chưa rõ từ UI.
 ### 5. Delivery
 
 - Format Markdown, Tiếng Việt
-- Lưu file: `practices/requirements/{module}/requirements_{feature}.md`
+- Phân giải `{slug}` theo Resolution Rules trong `qa-contract.md` (không tự chọn khi có nhiều slug)
+- Lưu file: `qa-output/{slug}/01_requirements/requirements.md` (khóa `requirements` trong `Paths` của contract)
+- Nhiều module: mỗi module là một section `## Module: {module_slug}` trong cùng file, để `next` và `status` đếm được module
+- Nếu file đã tồn tại → hỏi user trước khi ghi đè (Overwrite Protection)

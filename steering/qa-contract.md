@@ -43,7 +43,10 @@ execution_task: qa-output/{slug}/05_execution/task.md
 report: qa-output/{slug}/06_report/report.md
 locator_collection: qa-output/{slug}/04_automation/locator-collection.md
 project_memory: qa-output/{slug}/project-memory.md
+jira_requirements: qa-output/{slug}/01_requirements/jira/{EPIC_KEY}/{ISSUE_KEY}/
 ```
+
+> **Quy ước:** mọi workflow PHẢI dùng các khóa trong khối `Paths` này, KHÔNG tự đặt đường dẫn riêng. Cần artifact mới → thêm khóa vào đây trước.
 
 ## Commands & Prerequisites
 
@@ -107,7 +110,24 @@ After user approves a mutating step:
 Khi test FAIL trong execution phase:
 - Tự đọc log → phân tích → sửa → chạy lại (tối đa 5 vòng)
 - CẤM hỏi user trong quá trình fix
-- Chỉ hỏi khi: business rule mâu thuẫn, server inaccessible, hoặc hết 5 vòng
+- Chỉ hỏi khi: business rule mâu thuẫn, server inaccessible, nghi lỗi sản phẩm (xem dưới), hoặc hết 5 vòng
+
+**Phạm vi được sửa:**
+- ✅ Được sửa: locator, wait/sync, test data, setup/teardown
+- ❌ KHÔNG được sửa: expected result, assertion; KHÔNG xóa, skip hoặc comment-out test để cho pass
+
+**Phân loại lỗi trước mỗi vòng sửa:**
+1. Lỗi test (locator hỏng, timing, data trùng) → sửa trong phạm vi trên
+2. Nghi lỗi sản phẩm (UI/hành vi đúng như mô tả nhưng kết quả khác expected của TC đã duyệt) → **dừng heal**, ghi trạng thái `SUSPECTED_PRODUCT_BUG` kèm bằng chứng (log, screenshot, step) vào `results.md`, rồi hỏi user
+
+Mỗi vòng heal ghi một dòng nhật ký (lỗi gì → sửa gì) vào `task.md`.
+
+### Ngưỡng ổn định (Stability Threshold)
+Test chỉ được coi là ổn định khi pass **liên tiếp**:
+- **Mặc định: 3 lần**
+- **Mức cao: 5 lần**, trong đó có 1 lần chạy song song (nhiều worker), áp dụng khi test nằm trong mục "Known flaky tests" của `project-memory.md` hoặc đã phải heal từ 3 vòng trở lên
+
+Mọi workflow tham chiếu ngưỡng này, KHÔNG tự đặt con số riêng.
 
 ### Large Artifact Write Protocol
 Khi generating artifacts >100 lines:
@@ -151,5 +171,6 @@ File `project-memory.md` lưu trữ:
 - Assumptions (khi user không trả lời Q&A)
 - Corrections (thay đổi đã approve qua impact)
 - Known issues (CAPTCHA, 2FA, external dependencies)
+- Known flaky tests (tên test, nguyên nhân gốc, cách đã sửa, ngày) — dùng để chọn Ngưỡng ổn định mức cao
 
 Cập nhật project-memory sau mỗi phase hoàn thành.

@@ -47,12 +47,14 @@ Args: { "epic_key": "PROJ-10", "format": "md" }
 
 ### 3. Lưu requirement
 
-Sau khi fetch, lưu output vào:
+Sau khi fetch, phân giải `{slug}` theo `qa-contract.md` rồi lưu output vào:
 ```
-practices/requirements/jira/{EPIC_KEY}/{ISSUE_KEY}/
+qa-output/{slug}/01_requirements/jira/{EPIC_KEY}/{ISSUE_KEY}/
 ├── {ISSUE_KEY}_requirement.md
 └── (screenshots nếu có)
 ```
+
+Sau đó **gộp tóm tắt** từng issue (key, tiêu đề, acceptance criteria) vào `qa-output/{slug}/01_requirements/requirements.md`, mỗi module một section `## Module: {module_slug}`. Nếu không gộp, `next` và `status` sẽ không thấy requirement từ Jira.
 
 ## Workflow: Push Test Results lên Xray
 
@@ -63,6 +65,8 @@ Tool: xray_authenticate
 ```
 
 ### 2. Import results
+
+> ⚠️ **Định dạng:** endpoint Xray Cloud `/import/execution` nhận định dạng Xray JSON, không chắc nhận báo cáo JSON gốc của Playwright. Khuyến nghị xuất kết quả bằng JUnit reporter (`reporter: [['junit', { outputFile: 'junit-results.xml' }]]`) rồi dùng `format: "junit"`. Chỉ dùng `format: "playwright"` khi đã xác nhận Xray của bạn chấp nhận.
 
 **Playwright JSON:**
 ```
@@ -101,6 +105,7 @@ Cần cấu hình trước khi dùng MCP tools:
 | Variable | Mô tả |
 |---|---|
 | `JIRA_BASE_URL` | URL Jira (e.g., `https://domain.atlassian.net`) |
+| `JIRA_DEPLOYMENT` | `cloud` hoặc `server`. Bỏ trống → tự đoán từ URL; Jira Cloud dùng domain riêng thì PHẢI đặt `cloud` |
 | `JIRA_EMAIL` + `JIRA_API_TOKEN` | Auth cho Jira Cloud |
 | `JIRA_PAT` | Auth cho Jira Server/DC |
 | `XRAY_CLIENT_ID` + `XRAY_CLIENT_SECRET` | Auth cho Xray Cloud |
