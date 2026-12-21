@@ -17,7 +17,8 @@
    - **Decision Table:** Liệt kê tổ hợp điều kiện (nếu có nhiều rules)
    - **State Transition:** Test chuyển đổi trạng thái (nếu có workflow)
 4. **Sinh test cases đầy đủ fields:**
-   - TC ID (format: `[DỰ_ÁN]_[MODULE]_TC_[SỐ]`)
+   - TC ID (định dạng theo `ID Conventions` trong `qa-contract.md`: `{PROJECT}_{MODULE}_TC_{NNN}`)
+   - REQ-ID (yêu cầu mà TC kiểm tra; lấy từ `requirements.md`, KHÔNG tự bịa ID)
    - Module
    - Test Scenario / Test Case Title
    - Pre-conditions
@@ -25,12 +26,15 @@
    - Expected Results (đánh số tương ứng)
    - Test Data (**phải cụ thể**, không placeholder)
    - Priority (Critical / High / Medium / Low)
-5. **Xuất ra bảng Markdown chuẩn**
+   - Tag (`smoke`, `regression`, `negative`… theo `qa-contract.md`)
+   - Jira Key (để trống nếu chưa có)
+5. **Xuất ra bảng Markdown chuẩn**, lưu vào `qa-output/{slug}/03_test-cases/{module_slug}/test-cases.md` (khóa `test_cases`)
+6. **Tự kiểm độ phủ:** mỗi REQ-ID của module phải có ít nhất 1 TC. REQ nào chưa có TC → bổ sung hoặc ghi rõ lý do
 
 ## Bảng Output
 
 ```
-| TC ID | Module | Test Scenario | Pre-Condition | Test Steps | Test Data | Expected Result | Priority |
+| TC ID | REQ-ID | Module | Test Scenario | Pre-Condition | Test Steps | Test Data | Expected Result | Priority | Tag | Jira Key |
 ```
 
 ## Quy tắc Test Data

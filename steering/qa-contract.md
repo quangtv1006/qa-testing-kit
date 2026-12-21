@@ -44,9 +44,31 @@ report: qa-output/{slug}/06_report/report.md
 locator_collection: qa-output/{slug}/04_automation/locator-collection.md
 project_memory: qa-output/{slug}/project-memory.md
 jira_requirements: qa-output/{slug}/01_requirements/jira/{EPIC_KEY}/{ISSUE_KEY}/
+traceability: qa-output/{slug}/06_report/traceability.md
 ```
 
 > **Quy ước:** mọi workflow PHẢI dùng các khóa trong khối `Paths` này, KHÔNG tự đặt đường dẫn riêng. Cần artifact mới → thêm khóa vào đây trước.
+
+## ID Conventions (truy vết)
+
+Nguồn duy nhất cho định dạng ID. Mọi workflow tham chiếu mục này, KHÔNG tự đặt định dạng riêng.
+
+| Loại | Định dạng | Ví dụ |
+|---|---|---|
+| Module slug | chữ thường, `-` ngăn cách | `login`, `order-checkout` |
+| `{MODULE}` trong ID | module slug viết HOA, `-` → `_` | `LOGIN`, `ORDER_CHECKOUT` |
+| REQ-ID | `REQ-{MODULE}-{NN}` (NN: 01, 02… trong module) | `REQ-LOGIN-03` |
+| TC ID | `{PROJECT}_{MODULE}_TC_{NNN}` | `SHOP_LOGIN_TC_001` |
+| Jira Key | key Jira/Xray của test, để trống nếu chưa có | `SHOP-123` |
+| Tag | `smoke`, `regression`, `negative`, `security`… (nhiều tag cách nhau bởi dấu phẩy) | `smoke,regression` |
+
+Quy tắc:
+- ID đã cấp là **cố định**: không đổi số, không tái sử dụng khi xóa. Yêu cầu hoặc TC bị bỏ → đánh dấu `DEPRECATED`, không xóa dòng.
+- Mỗi TC tham chiếu **ít nhất 1 REQ-ID** (cột `REQ-ID`, nhiều REQ cách nhau bởi dấu phẩy). TC không có REQ → ghi rõ lý do vào `project-memory.md`.
+- Mỗi test automation chứa **đúng 1 TC ID** trong tên test, và TC ID phải hiện trong tên test ở báo cáo JUnit XML:
+  - Playwright/TS: `test('[SHOP_LOGIN_TC_001] đăng nhập thành công', …)`
+  - Java/TestNG (Selenium, Appium): tên method chứa TC ID, ví dụ `testSHOP_LOGIN_TC_001_validLogin()`
+- Truy vết đi theo chuỗi: `REQ-ID → TC ID → test → kết quả` (tổng hợp ở `traceability.md`).
 
 ## Commands & Prerequisites
 

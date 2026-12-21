@@ -29,8 +29,12 @@ Cấu trúc output:
 Mục đích của module/trang.
 
 #### 4.2. Yêu cầu chức năng (Functional Requirements)
+Mỗi yêu cầu có **REQ-ID** theo `ID Conventions` trong `qa-contract.md` (`REQ-{MODULE}-{NN}`). ID cố định, không đổi số khi sửa hoặc xóa yêu cầu (đánh dấu `DEPRECATED`).
+
 User Stories / Use Cases:
+- REQ-ID
 - Tên tính năng
+- Nguồn: `quan sát từ UI` hoặc `suy luận` (yêu cầu `suy luận` phải có trong mục 4.5 để hỏi PO)
 - Mô tả: "Là một người dùng, tôi muốn... để có thể..."
 - Acceptance Criteria
 

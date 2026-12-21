@@ -45,7 +45,7 @@
 | Page class | PascalCase + hậu tố `Page` | `LoginPage.java` |
 | Screen class (mobile) | PascalCase + hậu tố `Screen` | `LoginScreen.java` |
 | Test class | PascalCase + hậu tố `Test` | `LoginTest.java` |
-| Test method | Bắt đầu bằng `test` + mô tả hành vi | `testLoginWithValidCredentials()` |
+| Test method | Bắt đầu bằng `test` + **TC ID** + mô tả hành vi | `testSHOP_LOGIN_TC_001_validLogin()` |
 | Locator biến | lowerCamelCase + hậu tố mô tả element | `loginButton`, `usernameInput` |
 
 ### TypeScript / Playwright
@@ -54,8 +54,10 @@
 |---|---|---|
 | Page class | PascalCase + hậu tố `Page` | `LoginPage.ts` |
 | Test file | kebab-case + `.spec.ts` | `login.spec.ts` |
-| Test block | `test('mô tả hành vi')` | `test('đăng nhập thành công')` |
+| Test block | `test('[TC ID] mô tả hành vi')` | `test('[SHOP_LOGIN_TC_001] đăng nhập thành công')` |
 | Locator biến | lowerCamelCase hoặc readonly | `readonly loginButton` |
+
+> **TC ID trong tên test (bắt buộc):** mỗi test automation chứa đúng 1 TC ID theo `ID Conventions` trong `qa-contract.md`, để ID hiện trong báo cáo JUnit XML và truy vết `REQ → TC → test → kết quả` hoạt động. Ngoại lệ: test mẫu/smoke của framework (ví dụ `templates/appium/`) không map với TC nên không cần ID.
 
 ## 6. Assertions
 
