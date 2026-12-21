@@ -43,7 +43,10 @@ execution_task: qa-output/{slug}/05_execution/task.md
 report: qa-output/{slug}/06_report/report.md
 locator_collection: qa-output/{slug}/04_automation/locator-collection.md
 project_memory: qa-output/{slug}/project-memory.md
+jira_requirements: qa-output/{slug}/01_requirements/jira/{EPIC_KEY}/{ISSUE_KEY}/
 ```
+
+> **Quy ước:** mọi workflow PHẢI dùng các khóa trong khối `Paths` này, KHÔNG tự đặt đường dẫn riêng. Cần artifact mới → thêm khóa vào đây trước.
 
 ## Commands & Prerequisites
 
