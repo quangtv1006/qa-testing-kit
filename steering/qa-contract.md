@@ -181,7 +181,6 @@ Khi generating artifacts >100 lines:
 | Web | Playwright | Java | TestNG |
 | Web | Playwright | Python | Pytest |
 | Web | Selenium | Java | TestNG |
-| Web | Selenium | Python | Pytest |
 | Mobile | Appium | Java | TestNG |
 | API | REST Assured | Java | TestNG |
 | API | Playwright API | TypeScript | Playwright Test |

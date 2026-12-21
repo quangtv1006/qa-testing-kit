@@ -16,6 +16,8 @@ qa-testing-kit/
 ├── README.md                                   # Hướng dẫn cài đặt
 ├── mcp-server/                                 # MCP server source
 │   ├── index.js
+│   ├── lib.js
+│   ├── test/
 │   └── package.json
 ├── templates/
 │   └── appium/                                 # Template Appium Java (Maven, TestNG, Screen Object)
@@ -30,9 +32,12 @@ qa-testing-kit/
     ├── playwright-rules.md                     # Quy tắc Playwright
     ├── selenium-rules.md                       # Quy tắc Selenium
     ├── appium-rules.md                         # Quy tắc Appium
+    ├── workflow-generate-test-plan.md           # Sinh test plan theo rủi ro
     ├── workflow-generate-testcases-quick.md     # Sinh TC nhanh (QUICK mode)
     ├── workflow-generate-manual-testcases-rbt.md # Sinh TC đầy đủ (FULL RBT 6 bước)
     ├── workflow-generate-automation.md          # Sinh automation scripts
+    ├── workflow-execute-tests.md                # Chạy test, xuất JUnit + results.md
+    ├── workflow-generate-report.md              # Báo cáo + traceability
     ├── workflow-generate-requirements.md        # Sinh requirements từ website
     ├── workflow-generate-framework.md           # Thiết kế automation framework
     ├── workflow-generate-test-data.md           # Sinh test data
