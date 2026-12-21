@@ -84,6 +84,7 @@ requirements → test-plan → test-cases → automation → execution → repor
 - Running tests, JUnit + results → `workflow-execute-tests.md`
 - Report + traceability → `workflow-generate-report.md`
 - Bug report từ test nghi lỗi sản phẩm → `workflow-generate-bug-report.md`
+- Pairwise: cross-module gọi `tools/pairwise.js` (Node ≥ 18, test bằng `node --test tools/test/`)
 - Generating requirements from website → `workflow-generate-requirements.md`
 - Designing automation framework → `workflow-generate-framework.md`
 - Generating test data → `workflow-generate-test-data.md`

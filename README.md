@@ -14,6 +14,9 @@ qa-testing-kit/
 ├── POWER.md                                    # Main documentation + global rules
 ├── mcp.json                                    # MCP server config (Jira/Xray)
 ├── README.md                                   # Hướng dẫn cài đặt
+├── tools/                                      # Công cụ Node, không cần cài gói
+│   ├── pairwise.js                             # Sinh tổ hợp phủ mọi cặp, có ràng buộc
+│   └── test/
 ├── mcp-server/                                 # MCP server source
 │   ├── index.js
 │   ├── lib.js

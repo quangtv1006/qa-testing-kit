@@ -35,9 +35,22 @@ Module 3 (Input: id_1, id_2, E) → Output: Final Result
 
 | Strategy | Khi nào dùng | Số combos |
 |---|---|---|
-| **Pairwise** | Nhiều dimensions, cần giảm số lượng | ~N×logN |
+| **Pairwise** | Nhiều dimensions, cần giảm số lượng | Phủ mọi cặp giá trị, thường ít hơn nhiều so với Cartesian |
 | **Business-critical** | Chỉ test các combo quan trọng nhất | Manual selection |
 | **Full Cartesian** | Ít dimensions, cần bao phủ 100% | N₁×N₂×...×Nₖ |
+
+**Chiến lược Pairwise PHẢI dùng công cụ**, không tự chọn tổ hợp bằng tay:
+
+1. Ghi các chiều vào file JSON tạm trong scratchpad (không lưu vào `qa-output/`):
+   ```json
+   { "parameters": { "Partner": ["company","individual"], "Tax": ["vat10","none"] },
+     "constraints": [ { "Partner": "individual", "Tax": "vat10" } ] }
+   ```
+   `constraints` là các tổ hợp bị cấm (khớp TẤT CẢ khóa thì bị loại). Lấy từ business rule đã xác nhận, không đoán.
+2. Chạy `node tools/pairwise.js input.json --format md` (cần Node ≥ 18, không cần cài thêm gói).
+3. Công cụ tự đếm lại số cặp đã phủ. Mã thoát `0` = phủ 100% các cặp có thể phủ; `1` = chưa đủ; `2` = đầu vào sai. Không dùng kết quả khi mã thoát khác `0`.
+4. Ghi vào output: số tổ hợp đầy đủ, số tổ hợp hợp lệ, số tổ hợp sinh ra, và danh sách cặp không thể phủ do ràng buộc (nếu có) để user biết phần nào không được kiểm.
+5. Không có Node trong môi trường → nói rõ với user và chuyển sang Business-critical hoặc Full Cartesian, KHÔNG giả vờ đã chạy pairwise.
 
 ### 5. Sinh Test Data cho Ma Trận
 
