@@ -38,6 +38,7 @@ qa-testing-kit/
     ├── workflow-generate-automation.md          # Sinh automation scripts
     ├── workflow-execute-tests.md                # Chạy test, xuất JUnit + results.md
     ├── workflow-generate-report.md              # Báo cáo + traceability
+    ├── workflow-generate-bug-report.md          # Bug report từ test nghi lỗi sản phẩm
     ├── workflow-generate-requirements.md        # Sinh requirements từ website
     ├── workflow-generate-framework.md           # Thiết kế automation framework
     ├── workflow-generate-test-data.md           # Sinh test data

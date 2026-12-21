@@ -85,5 +85,6 @@ Phase              | Status
 | No project exists | Suggest starting with `requirements` |
 | Multiple projects | List all, ask user to choose |
 | All phases done | Congratulate, suggest `report` or `impact` for changes |
+| Có `SUSPECTED_PRODUCT_BUG` trong `results.md` mà chưa có `07_bugs/` | Suggest `bug-report` |
 | Automation FAIL | Suggest `flaky-analysis` or re-run `execution` |
 | Requirements changed after test-cases | Suggest `impact` analysis |

@@ -83,6 +83,7 @@ requirements → test-plan → test-cases → automation → execution → repor
 - Converting test cases to automation → `workflow-generate-automation.md`
 - Running tests, JUnit + results → `workflow-execute-tests.md`
 - Report + traceability → `workflow-generate-report.md`
+- Bug report từ test nghi lỗi sản phẩm → `workflow-generate-bug-report.md`
 - Generating requirements from website → `workflow-generate-requirements.md`
 - Designing automation framework → `workflow-generate-framework.md`
 - Generating test data → `workflow-generate-test-data.md`
@@ -144,7 +145,9 @@ qa-output/{slug}/
 │   └── junit/                          # JUnit XML mỗi lần chạy (import Xray)
 └── 06_report/
     ├── report.md
-    └── traceability.md                 # REQ → TC → test → kết quả
+    └── traceability.md                 # REQ → TC → test → kết quả → bug
+└── 07_bugs/
+    └── BUG-{PROJECT}-{NNN}.md
 ```
 
 ## Behavior Rules (Summary)
