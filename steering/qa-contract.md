@@ -40,6 +40,7 @@ automation_tests: qa-output/{slug}/04_automation/src/tests/
 automation_utils: qa-output/{slug}/04_automation/src/utils/
 execution_results: qa-output/{slug}/05_execution/results.md
 execution_task: qa-output/{slug}/05_execution/task.md
+execution_junit: qa-output/{slug}/05_execution/junit/
 report: qa-output/{slug}/06_report/report.md
 locator_collection: qa-output/{slug}/04_automation/locator-collection.md
 project_memory: qa-output/{slug}/project-memory.md
@@ -78,7 +79,7 @@ Quy tắc:
 | test-plan | No | requirements | test-plan.md |
 | test-cases | Yes (module) | requirements hoặc test-plan | test-cases.md |
 | automation | Yes (module) | test-cases + URL app | Page Objects + Tests |
-| execution | Yes (module) | automation code | results.md, task.md |
+| execution | Yes (module) | automation code | results.md, task.md, junit/*.xml |
 | report | No | ít nhất 1 execution result | report.md |
 | locator | No | URL app | locator-collection.md |
 | framework | No | — (standalone) | Full project scaffold |
@@ -86,7 +87,7 @@ Quy tắc:
 | test-data | Yes (module) | test-cases hoặc requirements | test-data.json |
 | cross-module | No | requirements (nhiều modules) | matrix + data |
 | jira-fetch | No | Jira credentials configured | requirements.md |
-| xray-push | No | execution results + Xray credentials | import confirmation |
+| xray-push | No | `05_execution/junit/*.xml` + Xray credentials | import confirmation |
 | impact | No | ít nhất requirements | (analysis only) |
 | status | No | — | (inspection only) |
 | next | No | — | (recommendation only) |
