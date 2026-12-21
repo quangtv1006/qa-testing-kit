@@ -6,7 +6,7 @@
 
 - **TUYỆT ĐỐI KHÔNG ĐOÁN locator** — phải inspect DOM thực tế
 - **Desktop viewport 1920×1080**
-- **Rule E3:** Khi test FAIL → tự đọc log → phân tích → sửa → chạy lại. CẤM hỏi user trong quá trình fix (trừ business rule mâu thuẫn hoặc hết 5 vòng auto-heal)
+- **Rule E3:** Khi test FAIL → tự đọc log → phân tích → sửa → chạy lại. CẤM hỏi user trong quá trình fix (trừ business rule mâu thuẫn, nghi lỗi sản phẩm hoặc hết 5 vòng auto-heal). **Chỉ được sửa** locator, wait, test data, setup/teardown — KHÔNG sửa expected result/assertion, KHÔNG xóa hay skip test để cho pass (chi tiết trong `qa-contract.md` → Auto-Heal Rule)
 
 ## Input cần thu thập
 
@@ -57,11 +57,13 @@
 WHILE test FAIL (tối đa 5 vòng):
   1. Đọc error log → xác định step fail
   2. Phân loại: Element not found / Timeout / Assertion fail / Data conflict
-  3. Sửa code
-  4. Chạy lại
+  3. Xác định lỗi test hay nghi lỗi sản phẩm. Nghi lỗi sản phẩm → DỪNG, ghi `SUSPECTED_PRODUCT_BUG` + bằng chứng vào `results.md`, hỏi user
+  4. Sửa code (chỉ locator/wait/data/setup — KHÔNG sửa expected result)
+  5. Ghi 1 dòng nhật ký (lỗi → sửa) vào `task.md`
+  6. Chạy lại
 ```
 
-Test phải PASS **2 lần liên tiếp** để confirm stability.
+Test phải đạt **Ngưỡng ổn định** trong `qa-contract.md` (mặc định 3 lần PASS liên tiếp; 5 lần nếu đã heal từ 3 vòng trở lên hoặc nằm trong "Known flaky tests"). Test đã heal từ 3 vòng trở lên → ghi vào "Known flaky tests" trong `project-memory.md`.
 
 ### Bước 7: Cleanup & Delivery
 

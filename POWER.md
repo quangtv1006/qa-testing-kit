@@ -146,7 +146,7 @@ Full rules in `qa-contract.md`. Key points:
 1. **Fail-Closed** — Never guess slug/module. Ask if ambiguous.
 2. **Overwrite Protection** — Ask before mutating existing artifacts.
 3. **Impact-First** — Changes to existing artifacts go through impact analysis first.
-4. **Auto-Heal (E3)** — Test FAIL → self-fix loop (max 5 rounds), no user questions.
+4. **Auto-Heal (E3)** — Test FAIL → self-fix loop (max 5 rounds), no user questions. Chỉ sửa locator/wait/data/setup; KHÔNG sửa expected result hay skip test; nghi lỗi sản phẩm → dừng và hỏi. Ổn định = 3 lần pass liên tiếp (5 lần cho test từng flaky).
 5. **Smart Waits Only** — NGHIÊM CẤM `Thread.sleep()` / `waitForTimeout()`.
 6. **POM Mandatory** — Page Object Model for all automation.
 7. **Traceable Data** — All test data: `<prefix>_<testName>_<timestamp>`.
