@@ -66,37 +66,36 @@ Tool: xray_authenticate
 
 ### 2. Import results
 
-> ⚠️ **Định dạng:** endpoint Xray Cloud `/import/execution` nhận định dạng Xray JSON, không chắc nhận báo cáo JSON gốc của Playwright. Khuyến nghị xuất kết quả bằng JUnit reporter (`reporter: [['junit', { outputFile: 'junit-results.xml' }]]`) rồi dùng `format: "junit"`. Chỉ dùng `format: "playwright"` khi đã xác nhận Xray của bạn chấp nhận.
+**Mặc định: JUnit XML.** Workflow `execution` luôn xuất kết quả vào `qa-output/{slug}/05_execution/junit/` (khóa `execution_junit`), nên `xray-push` đọc từ đó:
 
-**Playwright JSON:**
 ```
 Tool: xray_import_results
 Args: {
-  "format": "playwright",
-  "results_json": "<nội dung test-results.json>",
+  "format": "junit",
+  "results_json": "<nội dung file .xml trong 05_execution/junit/>",
   "project_key": "PROJ",
   "test_plan_key": "PROJ-50"  // optional
 }
 ```
 
-**JUnit XML:**
-```
-Tool: xray_import_results
-Args: {
-  "format": "junit",
-  "results_json": "<nội dung junit-results.xml>",
-  "project_key": "PROJ"
-}
-```
+Mỗi file XML import một lần. Nhiều file → import lần lượt và tổng hợp kết quả từng file.
 
-**Appium (Java/TestNG):** Surefire sinh XML dạng JUnit tại `target/surefire-reports/TEST-*.xml`. Import với `"format": "junit"`.
+> ⚠️ **Không dùng `format: "playwright"` làm mặc định.** Endpoint Xray Cloud `/import/execution` nhận Xray JSON, không chắc nhận báo cáo JSON gốc của Playwright. Chỉ dùng khi đã tự xác nhận Xray của bạn chấp nhận.
+
+**Nguồn file JUnit theo framework** (sao chép vào `05_execution/junit/` ở bước execution):
+- Playwright: `reporter: [['junit', { outputFile: 'junit-results.xml' }]]`
+- Java/TestNG (Selenium, Appium): Surefire sinh `target/surefire-reports/TEST-*.xml`
+- pytest: `--junitxml=junit-results.xml`
+
+**Khớp test với Jira/Xray:** tên test đã chứa TC ID (`qa-contract.md` → ID Conventions). Nếu cột `Jira Key` trong `test-cases.md` có giá trị, thêm key đó vào tên test (ví dụ `[SHOP_LOGIN_TC_001][SHOP-123] …`) để Xray khớp được test đã tạo sẵn. Cách Xray khớp test từ JUnit phụ thuộc phiên bản và cấu hình; kiểm tra một lần import thử trước khi import hàng loạt.
 
 ## Test Key Convention
 
-Đặt test key trong title để Xray mapping đúng test case:
+Đặt cả TC ID và Jira key trong tên test để truy vết và để Xray ánh xạ đúng test case:
 ```typescript
-test('[PROJ-123] Login should work', async ({ page }) => { ... });
+test('[SHOP_LOGIN_TC_001][SHOP-123] Đăng nhập thành công', async ({ page }) => { ... });
 ```
+Chưa có Jira key thì chỉ cần TC ID (`[SHOP_LOGIN_TC_001]`).
 
 ## Environment Variables (Prerequisites)
 

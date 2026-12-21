@@ -25,7 +25,10 @@ Guardrail cho context window. Kiểm soát steering file loading.
 | requirements | qa-contract + workflow-generate-requirements | ~7KB |
 | test-cases QUICK | qa-contract + workflow-generate-testcases-quick | ~6KB |
 | test-cases RBT | qa-contract + workflow-generate-manual-testcases-rbt | ~7KB |
+| test-plan | qa-contract + workflow-generate-test-plan | ~7KB |
 | automation | qa-contract + workflow-generate-automation + automation-rules | ~12KB |
+| execution | qa-contract + workflow-execute-tests | ~7KB |
+| report | qa-contract + workflow-generate-report | ~7KB |
 | framework | qa-contract + workflow-generate-framework | ~9KB |
 | locator | qa-contract + workflow-generate-locator + locator-strategy | ~8KB |
 | flaky-analysis | qa-contract + workflow-analyze-flaky-tests | ~6KB |

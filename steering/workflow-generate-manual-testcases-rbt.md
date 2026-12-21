@@ -31,7 +31,7 @@
 
 ## Bước 4: Đảm bảo độ bao phủ (Traceability)
 
-1. Map Module → mã Yêu cầu (REQ-01, REQ-02...)
+1. Map Module → REQ-ID có sẵn trong `requirements.md` (định dạng `REQ-{MODULE}-{NN}` theo `qa-contract.md`). Nếu chưa có requirements → gán ID mới theo đúng định dạng này và ghi vào `requirements.md`
 2. Cross-check thiếu sót (Gap Analysis)
 3. Liệt kê High-Level Test Scenarios (Security, UI Validation, Business Logic, Data Integrity, Error Handling)
 4. **Chờ user review** scenarios → sang Bước 5
@@ -48,9 +48,9 @@
 
 1. Đóng gói toàn bộ vào bảng Markdown:
    ```
-   | TC ID | Module | Risk Level | Test Title | Pre-Condition | Test Steps | Expected Result | Priority | Test Data |
+   | TC ID | REQ-ID | Module | Risk Level | Test Title | Pre-Condition | Test Steps | Expected Result | Priority | Test Data | Tag | Jira Key |
    ```
-2. TC ID format: `[DỰ_ÁN]_[MODULE]_TC_[SỐ]`
+2. TC ID format: `{PROJECT}_{MODULE}_TC_{NNN}` theo `ID Conventions` trong `qa-contract.md`. Lưu vào `qa-output/{slug}/03_test-cases/{module_slug}/test-cases.md`
 3. KHÔNG được bỏ sót test case nào
 4. Nếu quá dài → chia Part 1, Part 2...
 

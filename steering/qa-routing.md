@@ -7,7 +7,7 @@ Khi user dùng ngôn ngữ tự nhiên, route intent theo bảng sau. Đây là 
 | User nói... | Route to | Load steering |
 |---|---|---|
 | Sinh requirements từ website / phân tích module | `requirements` | `workflow-generate-requirements.md` |
-| Sinh test plan / lập kế hoạch test | `test-plan` | `workflow-generate-manual-testcases-rbt.md` (Bước 1-4) |
+| Sinh test plan / lập kế hoạch test | `test-plan` | `workflow-generate-test-plan.md` |
 | Sinh test cases nhanh / tạo TC | `test-cases` (QUICK) | `workflow-generate-testcases-quick.md` |
 | Sinh TC đầy đủ / quy trình 6 bước / RBT | `test-cases` (FULL RBT) | `workflow-generate-manual-testcases-rbt.md` |
 | Convert TC sang automation / sinh script | `automation` | `workflow-generate-automation.md` (+ `appium-rules.md` nếu mobile) |
@@ -22,8 +22,8 @@ Khi user dùng ngôn ngữ tự nhiên, route intent theo bảng sau. Đây là 
 | Thay đổi requirement / sửa TC đã có | `impact` | `qa-contract.md` (Impact-First Rule) |
 | Tiếp tục / bước tiếp theo | `next` | Inspect artifacts → recommend |
 | Kiểm tra trạng thái | `status` | Inspect `qa-output/{slug}/` |
-| Chạy test / execute | `execution` | `workflow-generate-automation.md` (Bước 6) |
-| Báo cáo kết quả | `report` | Generate summary |
+| Chạy test / execute | `execution` | `workflow-execute-tests.md` |
+| Báo cáo kết quả / traceability | `report` | `workflow-generate-report.md` |
 
 ## Routing Priority
 

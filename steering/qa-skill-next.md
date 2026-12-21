@@ -40,6 +40,13 @@ requirements → test-plan → test-cases → automation → execution → repor
 | Execution done | `05_execution/results.md` exists with PASS/FAIL data |
 | Report done | `06_report/report.md` exists |
 
+### Kiểm tra độ phủ truy vết (khi đã có requirements + test-cases)
+
+Dùng ID theo `ID Conventions` trong `qa-contract.md`:
+- REQ-ID có trong `requirements.md` nhưng không xuất hiện ở cột `REQ-ID` của bất kỳ TC nào → báo **REQ chưa có TC**, đề xuất sinh TC cho REQ đó (ưu tiên hơn việc sang module khác)
+- TC ID có trong `test-cases.md` nhưng không có trong tên test ở `04_automation/src/tests/` và không ở trạng thái `NOT_AUTOMATED` trong `task.md` → báo **TC chưa có test**
+- Nếu `traceability.md` đã có → đọc nó thay vì quét lại toàn bộ; nếu cũ hơn `requirements.md` hoặc `test-cases.md` → coi là lỗi thời và đề xuất sinh lại ở bước `report`
+
 ## Module Tracking
 
 Khi requirements define N modules:

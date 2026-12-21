@@ -28,6 +28,8 @@ requirements → test-plan → test-cases → automation → execution → repor
 - Sinh locators ổn định
 - Thiết kế automation framework
 - Tích hợp Jira/Xray (fetch requirements, push results)
+- Truy vết REQ-ID → TC ID → test → kết quả (traceability.md)
+- Sinh test plan, chạy test (xuất JUnit) và báo cáo
 - State-aware continuation (biết đang ở đâu, recommend next step)
 - Impact analysis (đánh giá ảnh hưởng khi thay đổi)
 
@@ -75,9 +77,12 @@ requirements → test-plan → test-cases → automation → execution → repor
 - Working with Playwright → `playwright-rules.md`
 - Working with Selenium → `selenium-rules.md`
 - Working with Appium (Java only) → `appium-rules.md`; template scaffold: `templates/appium/`
+- Generating test plan → `workflow-generate-test-plan.md`
 - Generating test cases quickly → `workflow-generate-testcases-quick.md`
 - Generating test cases with RBT 6-step → `workflow-generate-manual-testcases-rbt.md`
 - Converting test cases to automation → `workflow-generate-automation.md`
+- Running tests, JUnit + results → `workflow-execute-tests.md`
+- Report + traceability → `workflow-generate-report.md`
 - Generating requirements from website → `workflow-generate-requirements.md`
 - Designing automation framework → `workflow-generate-framework.md`
 - Generating test data → `workflow-generate-test-data.md`
@@ -135,9 +140,11 @@ qa-output/{slug}/
 │       └── utils/
 ├── 05_execution/
 │   ├── task.md
-│   └── results.md
+│   ├── results.md
+│   └── junit/                          # JUnit XML mỗi lần chạy (import Xray)
 └── 06_report/
-    └── report.md
+    ├── report.md
+    └── traceability.md                 # REQ → TC → test → kết quả
 ```
 
 ## Behavior Rules (Summary)
@@ -158,7 +165,7 @@ Full rules in `qa-contract.md`. Key points:
 | Platform | Framework | Language | Runner |
 |---|---|---|---|
 | Web | Playwright | TypeScript/Java/Python | Playwright Test/TestNG/Pytest |
-| Web | Selenium | Java/Python | TestNG/Pytest |
+| Web | Selenium | Java | TestNG |
 | Mobile | Appium | Java | TestNG |
 | API | REST Assured | Java | TestNG |
 | API | Playwright API | TypeScript | Playwright Test |
@@ -167,6 +174,13 @@ Full rules in `qa-contract.md`. Key points:
 ---
 
 ## Changelog
+### Chưa phát hành
+- Thêm workflow `test-plan`, `execution`, `report` (trước đây chỉ mượn bước của workflow khác)
+- Thêm ID Conventions (REQ-ID, TC ID, Jira Key, Tag) và `traceability.md`; bảng test case thêm cột REQ-ID, Tag, Jira Key; TC ID bắt buộc trong tên test
+- Execution xuất JUnit XML vào `05_execution/junit/`; `xray-push` mặc định dùng JUnit
+- Bỏ "Selenium + Python" khỏi bảng stack (chưa có template/ví dụ)
+- Ghi chú: TC ID trong tên test chưa áp dụng cho test mẫu trong `templates/appium/`
+
 ### Chưa phát hành (2026-11-14)
 - Chạy thật smoke test Appium (app Settings) trên emulator Pixel_6, Android 17 (API 37.2), Appium server 3.9.0 + uiautomator2 8.7.3, java-client 9.5.0: 10/10 pass khi server chạy với `--allow-insecure=uiautomator2:adb_shell`; không có cờ thì 9/10 (`androidSpecificApis` fail ở `mobile: shell`). Mỗi session Appium cần emulator/device riêng (UiAutomator2 dùng cổng cố định 6790 trên device). Template tăng `uiautomator2ServerLaunchTimeout`/`adbExecTimeout` lên 90s/60s cho emulator chậm. iOS/XCUITest, device thật, Appium 2.x chưa chạy. Chi tiết: `.agents/tasks/appium-device-run-report.md`
 

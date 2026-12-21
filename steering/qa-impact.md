@@ -21,7 +21,13 @@ Scope: {which artifact(s) affected}
 
 ### 2. Trace Impact
 
-Scan downstream artifacts để xác định ảnh hưởng:
+Xác định ảnh hưởng **theo ID**, không đoán theo từ khóa:
+1. Tìm REQ-ID bị đổi trong `requirements.md` (hoặc yêu cầu mới → gán REQ-ID theo `qa-contract.md`)
+2. Liệt kê TC có REQ-ID đó ở cột `REQ-ID` (từ `test-cases.md`, hoặc `traceability.md` nếu còn mới)
+3. Với mỗi TC đó, tìm test có TC ID trong tên ở `04_automation/src/tests/` và dòng tương ứng trong `task.md`
+4. Nếu không tìm được bằng ID (artifact cũ chưa có ID) → nói rõ "truy vết bằng ID không khả dụng" và mới quét theo từ khóa, đánh dấu kết quả là ước lượng
+
+Phạm vi quét:
 
 ```
 Requirements changed

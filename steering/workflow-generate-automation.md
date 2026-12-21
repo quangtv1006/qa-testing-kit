@@ -21,10 +21,10 @@
 
 ### Bước 1: Phân tích & Lên Kế Hoạch
 
-1. Đọc file test cases, parse: TC ID, Title, Steps, Expected Results, Test Data, Priority
+1. Đọc file test cases, parse: TC ID, REQ-ID, Title, Steps, Expected Results, Test Data, Priority, Tag, Jira Key
 2. Xác định pages/screens mà TC đi qua
 3. Xác định tech stack (Playwright TS / Selenium Java / Appium Java)
-4. Tạo checklist `task.md` theo dõi tiến độ
+4. Tạo checklist `task.md` theo dõi tiến độ, mỗi dòng một TC ID với trạng thái `TODO` / `AUTOMATED` / `NOT_AUTOMATED` (kèm lý do, ví dụ cần thao tác vật lý, phụ thuộc hệ thống ngoài). Mỗi TC tự động hóa được ↔ đúng 1 test; TC nào không tự động hóa được phải ghi `NOT_AUTOMATED` thay vì bỏ qua âm thầm
 
 ### Bước 2: Khảo sát UI (MCP Recon)
 
@@ -56,6 +56,7 @@
 
 - Cấu trúc: Arrange → Act → Assert
 - Mỗi TC có ít nhất 1 assertion với message rõ ràng
+- Tên test chứa đúng 1 TC ID theo `automation-rules.md` mục 5 (ví dụ `test('[SHOP_LOGIN_TC_001] …')`), thêm tag từ cột `Tag` nếu framework hỗ trợ (`@smoke`, `@regression`)
 - Không inline locator, không hard sleep, test independent
 
 ### Bước 6: Chạy & Auto-Heal (Rule E3)
