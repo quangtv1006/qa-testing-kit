@@ -77,12 +77,16 @@ requirements → test-plan → test-cases → automation → execution → repor
 - Working with Playwright → `playwright-rules.md`
 - Working with Selenium → `selenium-rules.md`
 - Working with Appium (Java only) → `appium-rules.md`; template scaffold: `templates/appium/`
+- Scaffold web: `templates/playwright/` (TypeScript), `templates/selenium/` (Java)
 - Generating test plan → `workflow-generate-test-plan.md`
 - Generating test cases quickly → `workflow-generate-testcases-quick.md`
 - Generating test cases with RBT 6-step → `workflow-generate-manual-testcases-rbt.md`
 - Converting test cases to automation → `workflow-generate-automation.md`
 - Running tests, JUnit + results → `workflow-execute-tests.md`
 - Report + traceability → `workflow-generate-report.md`
+- Bug report từ test nghi lỗi sản phẩm → `workflow-generate-bug-report.md`
+- Kiểm tra nhất quán artifact: `node tools/check-artifacts.js qa-output/{slug}`; ví dụ mẫu ở `examples/`
+- Pairwise: cross-module gọi `tools/pairwise.js` (Node ≥ 18, test bằng `node --test tools/test/`)
 - Generating requirements from website → `workflow-generate-requirements.md`
 - Designing automation framework → `workflow-generate-framework.md`
 - Generating test data → `workflow-generate-test-data.md`
@@ -144,7 +148,9 @@ qa-output/{slug}/
 │   └── junit/                          # JUnit XML mỗi lần chạy (import Xray)
 └── 06_report/
     ├── report.md
-    └── traceability.md                 # REQ → TC → test → kết quả
+    └── traceability.md                 # REQ → TC → test → kết quả → bug
+└── 07_bugs/
+    └── BUG-{PROJECT}-{NNN}.md
 ```
 
 ## Behavior Rules (Summary)
@@ -180,6 +186,10 @@ Full rules in `qa-contract.md`. Key points:
 - Execution xuất JUnit XML vào `05_execution/junit/`; `xray-push` mặc định dùng JUnit
 - Bỏ "Selenium + Python" khỏi bảng stack (chưa có template/ví dụ)
 - Ghi chú: TC ID trong tên test chưa áp dụng cho test mẫu trong `templates/appium/`
+- Thêm workflow `bug-report` (BUG-ID, thư mục `07_bugs/`, cột Bug trong `traceability.md`)
+- Thêm `tools/pairwise.js` (all-pairs có ràng buộc, tự kiểm độ phủ) và `tools/check-artifacts.js` (kiểm tra nhất quán REQ/TC/kết quả/bug), có test `node --test tools/test/`
+- Mở rộng API tests (contract, phân trang, idempotency, xác thực nhiều bước, TC ID + JUnit) và flaky analysis (đo tỉ lệ fail, phụ thuộc thứ tự, thời gian, quarantine)
+- Thêm template `templates/playwright/` (3/3 pass với Chrome đã cài) và `templates/selenium/` (3/3 pass, Chrome 159 headless); thêm `examples/demo-shop/` (dữ liệu minh họa)
 
 ### Chưa phát hành (2026-11-14)
 - Chạy thật smoke test Appium (app Settings) trên emulator Pixel_6, Android 17 (API 37.2), Appium server 3.9.0 + uiautomator2 8.7.3, java-client 9.5.0: 10/10 pass khi server chạy với `--allow-insecure=uiautomator2:adb_shell`; không có cờ thì 9/10 (`androidSpecificApis` fail ở `mobile: shell`). Mỗi session Appium cần emulator/device riêng (UiAutomator2 dùng cổng cố định 6790 trên device). Template tăng `uiautomator2ServerLaunchTimeout`/`adbExecTimeout` lên 90s/60s cho emulator chậm. iOS/XCUITest, device thật, Appium 2.x chưa chạy. Chi tiết: `.agents/tasks/appium-device-run-report.md`

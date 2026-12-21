@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Demo login</title></head>
+<body>
+  <!-- Trang demo tự chứa để template chạy được không cần mạng hay app thật. -->
+  <form id="f" onsubmit="return false">
+    <input data-testid="email" type="text" placeholder="Email">
+    <input data-testid="password" type="password" placeholder="Mật khẩu">
+    <button data-testid="submit" type="button" onclick="submitForm()">Đăng nhập</button>
+  </form>
+  <p data-testid="message"></p>
+  <script>
+    function submitForm() {
+      var e = document.querySelector('[data-testid=email]').value.trim();
+      var p = document.querySelector('[data-testid=password]').value;
+      var m = document.querySelector('[data-testid=message]');
+      if (!e) m.textContent = 'Vui lòng nhập email';
+      else if (p.length < 8) m.textContent = 'Mật khẩu tối thiểu 8 ký tự';
+      else m.textContent = 'Đăng nhập thành công';
+    }
+  </script>
+</body>
+</html>

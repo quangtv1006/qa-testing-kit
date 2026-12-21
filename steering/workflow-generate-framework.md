@@ -30,7 +30,17 @@ Hỏi user:
 
 ### Bước 2: Scaffold Project Structure
 
-Tạo thư mục + file cấu hình gốc theo stack:
+**Có template sẵn thì copy, không sinh lại từ đầu** (đã chạy thật, xem trạng thái trong README của từng template):
+
+| Stack | Template |
+|---|---|
+| Web, Playwright + TypeScript | `templates/playwright/` |
+| Web, Selenium + Java + TestNG | `templates/selenium/` |
+| Mobile, Appium + Java | `templates/appium/` |
+
+Copy template vào `qa-output/{slug}/04_automation/` (hoặc thư mục dự án do user chỉ định), đổi tên project, rồi đọc "Khi dùng cho dự án thật" trong README của template: đổi tên test sang TC ID thật, thay locator và URL, xóa test SAMPLE và trang demo. Không có `Node`/`Maven` trong môi trường → nói rõ chưa build được, KHÔNG tuyên bố đã chạy.
+
+Stack chưa có template (Playwright Java/Python, REST Assured, Playwright API): tạo thư mục + file cấu hình gốc theo stack:
 - `package.json` / `pom.xml` / `requirements.txt`
 - `playwright.config.ts` / `testng.xml` / `conftest.py`
 - `.env.example`, `.gitignore`, `README.md`

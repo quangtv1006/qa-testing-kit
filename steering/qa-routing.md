@@ -23,6 +23,7 @@ Khi user dùng ngôn ngữ tự nhiên, route intent theo bảng sau. Đây là 
 | Tiếp tục / bước tiếp theo | `next` | Inspect artifacts → recommend |
 | Kiểm tra trạng thái | `status` | Inspect `qa-output/{slug}/` |
 | Chạy test / execute | `execution` | `workflow-execute-tests.md` |
+| Tạo bug / bug report / báo lỗi | `bug-report` | `workflow-generate-bug-report.md` |
 | Báo cáo kết quả / traceability | `report` | `workflow-generate-report.md` |
 
 ## Routing Priority

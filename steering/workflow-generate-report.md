@@ -11,10 +11,10 @@
 ## Các bước thực hiện
 
 ### 1. Dựng `traceability.md`
-Một dòng mỗi cặp REQ-ID ↔ TC ID (theo `ID Conventions`), lấy trạng thái từ `results.md` **mới nhất** của TC đó.
+Một dòng mỗi cặp REQ-ID ↔ TC ID (theo `ID Conventions`), lấy trạng thái từ `results.md` **mới nhất** của TC đó. Cột Bug lấy từ `07_bugs/` (để trống nếu không có).
 
 ```markdown
-| REQ-ID | TC ID | Có test? | Trạng thái mới nhất | Ghi chú |
+| REQ-ID | TC ID | Có test? | Trạng thái mới nhất | Bug | Ghi chú |
 ```
 
 Cuối file liệt kê:
@@ -42,8 +42,8 @@ Kết luận 2-3 câu: sẵn sàng hay chưa so với tiêu chí ra trong test-p
 Số REQ có ≥1 TC PASS / tổng REQ in scope. Liệt kê REQ chưa phủ.
 
 ## 4. Nghi lỗi sản phẩm
-| TC ID | REQ-ID | Mô tả ngắn | Bằng chứng |
-(Danh sách để người dùng tạo bug thủ công; kit chưa có workflow tạo bug.)
+| TC ID | REQ-ID | Mô tả ngắn | Bằng chứng | Bug |
+(Chưa có bug → đề xuất `bug-report`; đã có thì ghi BUG-ID.)
 
 ## 5. Test không ổn định
 Từ "Known flaky tests" trong project-memory.md.
@@ -52,6 +52,9 @@ Từ "Known flaky tests" trong project-memory.md.
 ## 7. Giới hạn của báo cáo
 Những gì KHÔNG được chạy hoặc KHÔNG kiểm chứng được (môi trường, thiết bị, TC chưa tự động hóa…).
 ```
+
+### 3b. Kiểm tra nhất quán
+Nếu có Node, chạy `node tools/check-artifacts.js qa-output/{slug}` và xử lý lỗi (REQ không có TC, tổng lệch, bug trỏ sai TC…) trước khi bàn giao. Không có Node → nêu rõ trong mục "Giới hạn của báo cáo".
 
 ### 4. Bàn giao
 Báo đường dẫn `report.md` và `traceability.md`, nêu 3 phát hiện quan trọng nhất. Có REQ chưa phủ hoặc nghi lỗi sản phẩm → đề xuất bước tiếp theo cụ thể (sinh thêm TC, hoặc `impact` nếu requirement cần đổi).
