@@ -181,6 +181,8 @@ Full rules in `qa-contract.md`. Key points:
 
 ## Changelog
 ### Chưa phát hành
+- Cài được cho Claude Code, Codex, Antigravity: `skills/qa-testing-kit/SKILL.md`, `install.js`, manifest `.claude-plugin/` và `.antigravity-plugin/`
+- Đưa dữ liệu mẫu `examples/demo-shop/` vào git (trước đây bị `.gitignore` loại nên test `check-artifacts` fail trên bản clone)
 - Thêm workflow `test-plan`, `execution`, `report` (trước đây chỉ mượn bước của workflow khác)
 - Thêm ID Conventions (REQ-ID, TC ID, Jira Key, Tag) và `traceability.md`; bảng test case thêm cột REQ-ID, Tag, Jira Key; TC ID bắt buộc trong tên test
 - Execution xuất JUnit XML vào `05_execution/junit/`; `xray-push` mặc định dùng JUnit

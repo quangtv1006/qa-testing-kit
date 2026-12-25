@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DỮ LIỆU MINH HỌA (bịa), không phải kết quả chạy thật -->
+<testsuites name="demo-shop" tests="4" failures="1">
+  <testsuite name="login" tests="4" failures="1">
+    <testcase classname="login.spec.ts" name="[SHOP_LOGIN_TC_001] đăng nhập thành công" time="2.1"/>
+    <testcase classname="login.spec.ts" name="[SHOP_LOGIN_TC_002] sai mật khẩu" time="1.8"/>
+    <testcase classname="login.spec.ts" name="[SHOP_LOGIN_TC_003] khóa tài khoản sau 5 lần sai" time="9.4">
+      <failure message="Expected lock message after attempt 5, but login succeeded on attempt 6"/>
+    </testcase>
+    <testcase classname="login.spec.ts" name="[SHOP_LOGIN_TC_004] bỏ trống email" time="1.2"/>
+  </testsuite>
+</testsuites>
