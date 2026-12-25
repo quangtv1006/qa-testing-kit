@@ -1,0 +1,12 @@
+{
+  "name": "qa-testing-kit",
+  "description": "QA Testing Kit",
+  "owner": { "name": "quangtv1006" },
+  "plugins": [
+    {
+      "name": "qa-testing-kit",
+      "source": "./",
+      "description": "Quy trình QA từ requirements đến report"
+    }
+  ]
+}

@@ -3,3 +3,6 @@ node_modules/
 *.log
 .DS_Store
 qa-output/
+
+# Dữ liệu mẫu (bịa) là một phần của kit
+!examples/demo-shop/qa-output/

@@ -1,0 +1,22 @@
+{
+  "name": "qa-testing-kit",
+  "version": "1.3.0",
+  "private": true,
+  "description": "QA Testing Kit cho Claude Code, Codex, Antigravity và Kiro",
+  "license": "MIT",
+  "bin": { "qa-testing-kit": "install.js" },
+  "engines": { "node": ">=18" },
+  "files": [
+    "install.js",
+    "skills",
+    "steering",
+    "templates",
+    "tools",
+    "examples",
+    "mcp-server",
+    "POWER.md"
+  ],
+  "scripts": {
+    "test": "node --test tools/test/*.test.js mcp-server/test/*.test.js"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "qa-testing-kit",
+  "description": "Bộ kit QA Testing cho Manual & Automation Testing: test plan, test case, Playwright/Selenium/Appium, test data, flaky tests, Jira/Xray.",
+  "author": { "name": "TDFS-Dom / quangtv1006" },
+  "repository": "https://github.com/quangtv1006/qa-testing-kit",
+  "license": "MIT"
+}

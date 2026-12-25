@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "qa-testing-kit",
+  "displayName": "QA Testing Kit",
+  "version": "1.3.0",
+  "description": "Bộ kit QA Testing cho Manual & Automation Testing: test plan, test case, Playwright/Selenium/Appium, test data, flaky tests, Jira/Xray.",
+  "author": { "name": "TDFS-Dom / quangtv1006" },
+  "suggestedPrompts": [
+    "Tôi có URL website, hãy phân tích và sinh requirements",
+    "Sinh test cases nhanh từ tài liệu requirements này",
+    "Convert test cases sang Playwright automation scripts"
+  ]
+}
